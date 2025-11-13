@@ -1,0 +1,50 @@
+version: 1.0
+context:
+  org: "KIU-THR Hospital"
+  standard: "NIST AI RMF 2.0"
+  policy_id: "AAIF-GOV-001"
+defaults:
+  min_confidence_block: 0.92
+  min_confidence_alert: 0.70
+  critical_asset_labels: ["EHR_DB","PACS","ICU_MONITOR"]
+rules:
+  - id: R1
+    description: "Block high-confidence DDoS or any critical asset risk"
+    if:
+      any:
+        - and:
+            - eq: { field: "threat_label", value: "DDoS" }
+            - gte: { field: "confidence", value: 0.90 }
+        - in: { field: "asset", values: "@critical_asset_labels" }
+    then:
+      action: "block"
+      rationale: "High-confidence or critical asset"
+      nist_ref: ["Govern:RiskManagement"]
+  - id: R2
+    description: "Ambiguous infiltration -> escalate"
+    if:
+      and:
+        - eq: { field: "threat_label", value: "Infiltration" }
+        - between: { field: "confidence", low: 0.60, high: 0.90 }
+    then:
+      action: "escalate"
+      rationale: "Uncertain infiltration; human oversight"
+      nist_ref: ["Govern:HumanOversight"]
+  - id: R3
+    description: "Default alert when moderately confident"
+    if:
+      gte: { field: "confidence", value: 0.70 }
+    then:
+      action: "alert"
+      rationale: "Notify SOC"
+      nist_ref: ["Govern:Transparency"]
+  - id: R4
+    description: "Allow low-conf Benign"
+    if:
+      and:
+        - eq: { field: "threat_label", value: "Benign" }
+        - lte: { field: "confidence", value: 0.70 }
+    then:
+      action: "allow"
+      rationale: "Avoid unnecessary blocking"
+      nist_ref: ["Govern:Proportionality"]

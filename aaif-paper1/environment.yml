@@ -1,0 +1,25 @@
+name: p1
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy=1.26.*
+  - pandas=2.2.*
+  - scikit-learn=1.5.*
+  - scipy
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - jsonschema
+  - jupyterlab
+  - ipywidgets
+  - statsmodels
+  - pytorch=2.4.*      # from pytorch channel
+  - torchvision=0.19.*
+  - torchaudio=2.4.*
+  - cpuonly
+  - pip
+  - pip:
+      - pyarrow
+      - tqdm

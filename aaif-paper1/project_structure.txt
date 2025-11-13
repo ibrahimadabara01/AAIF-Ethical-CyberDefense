@@ -1,0 +1,22 @@
+aaif-paper1/
+├─ data/
+│  ├─ raw/                 # original CICIDS2017 CSVs
+│  ├─ processed/           # cleaned parquet snapshots
+│  └─ splits/              # train/val/test .npz + class_index.json
+├─ notebooks/
+│  ├─ 01_load_preprocess.ipynb
+│  ├─ 02_train_baselines.ipynb
+│  ├─ 03_train_dnn.ipynb
+│  └─ 04_agentic_inference.ipynb
+├─ src/
+│  ├─ policy_engine.py
+│  └─ agentic.py
+├─ governance/
+│  ├─ policies/hospital.yaml
+│  ├─ schema/              # (optional) json schema files
+│  └─ audit/               # (optional) audit formats
+├─ models/                 # rf.joblib, svm.joblib, dnn.pt, probs.npy
+├─ logs/                   # agentic_decisions_test.csv etc.
+├─ figures/
+├─ environment.yml
+└─ README.md

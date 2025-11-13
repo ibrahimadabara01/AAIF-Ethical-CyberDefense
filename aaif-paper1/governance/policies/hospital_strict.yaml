@@ -1,0 +1,6 @@
+version: 1.0
+defaults:
+  min_confidence_block: 0.95
+  min_confidence_alert: 0.75
+  critical_asset_labels: ["EHR_DB","PACS","ICU_MONITOR"]
+# keep R1–R4 but use the stricter threshold in R1.gte.confidence: 0.95

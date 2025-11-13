@@ -1,0 +1,116 @@
+cd %USERPROFILE%\Documents
+mkdir aaif-paper1
+cd aaif-paper1
+
+
+
+
+mkdir data data\raw data\processed data\splits
+mkdir notebooks
+mkdir src metrics governance governance\policies governance\schema governance\audit
+mkdir models figures logs
+
+
+
+
+conda env create -f environment.yml
+conda activate aaifgov
+
+
+
+jupyter lab
+
+
+
+
+0) One-time setup (Anaconda Prompt)
+
+Choose a project folder (adjust the path if you prefer another location):
+
+cd %USERPROFILE%\Documents
+mkdir aaif-paper1
+cd aaif-paper1
+
+
+Create the repo layout:
+
+mkdir data data\raw data\processed data\splits
+mkdir notebooks
+mkdir src metrics governance governance\policies governance\schema governance\audit
+mkdir models figures logs
+
+
+Place your CICIDS2017 CSVs
+
+Copy the files (e.g., Monday-WorkingHours.pcap_ISCX.csv, etc.) into data\raw\.
+
+If your files don’t have .csv extension, rename to add .csv (Windows allows right-click > rename).
+
+Create environment.yml (in aaif-paper1\):
+
+# environment.yml
+name: aaifgov
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scikit-learn
+  - scipy
+  - pytorch
+  - torchvision
+  - torchaudio
+  - cpuonly
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - jsonschema
+  - jupyterlab
+  - ipywidgets
+  - statsmodels
+  - pip
+  - pip:
+      - pyarrow            # for parquet feather
+      - tqdm
+
+
+Create and activate the environment:
+
+conda env create -f environment.yml
+conda activate aaifgov
+
+
+Launch JupyterLab (it will open in your browser):
+
+jupyter lab
+
+6. Experimental Setup & Dataset
+6.1 Dataset Description (CICIDS2017)
+
+You’ll work with the flow-level CSV exports (already derived from PCAPs).
+
+Each file corresponds to a day/scenario:
+
+Mon → mostly BENIGN,
+
+Tue/Wed → DoS + PortScan mixes,
+
+Thu AM → Web Attacks (Brute Force, XSS, SQLi),
+
+Thu PM → Infiltration,
+
+Fri AM → Botnet,
+
+Fri PM → PortScan & DDoS.
+
+We will do temporal splits to avoid leakage:
+
+Train: Monday → Thursday morning
+
+Validation: Thursday afternoon
+
+Test: Friday (AM+PM)
+
+You can tune days later; the code below is written to be explicit and leak-free.
